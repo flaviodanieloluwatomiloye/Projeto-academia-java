@@ -1,10 +1,15 @@
 package view;
 
 import controller.AlunoController;
+import java.awt.Component;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.DefaultListCellRenderer;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JList;
 import javax.swing.JOptionPane;
 import model.AlunoCadastrado;
 import model.Instrutor;
@@ -34,14 +39,28 @@ public class AlterarAluno extends JFrame {
         add(painel);
         painel.preencher(aluno);
 
+        List<Plano> planos = new ArrayList<>();
+        List<Instrutor> instrutores = new ArrayList<>();
+        try {
+            planos = controller.listarPlanos();
+            instrutores = controller.listarInstrutores();
+        } catch (RuntimeException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao acessar o banco de dados:\n" + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+        // posição 0 = nenhum, para não atribuir um plano/instrutor sem o usuário escolher
+        planos.add(0, null);
+        instrutores.add(0, null);
+
         addLabel("Plano: ", 280);
-        cbPlano = new JComboBox<>(controller.listarPlanos().toArray(new Plano[0]));
+        cbPlano = new JComboBox<>(planos.toArray(new Plano[0]));
+        cbPlano.setRenderer(rendererOpcional("(sem plano)"));
         cbPlano.setBounds(150, 280, 250, 25);
         add(cbPlano);
         selecionarPlano(aluno.getPlanoEscolhido());
 
         addLabel("Instrutor: ", 320);
-        cbInstrutor = new JComboBox<>(controller.listarInstrutores().toArray(new Instrutor[0]));
+        cbInstrutor = new JComboBox<>(instrutores.toArray(new Instrutor[0]));
+        cbInstrutor.setRenderer(rendererOpcional("(sem instrutor)"));
         cbInstrutor.setBounds(150, 320, 250, 25);
         add(cbInstrutor);
         selecionarInstrutor(aluno.getInstrutorResponsavel());
@@ -54,11 +73,23 @@ public class AlterarAluno extends JFrame {
         setVisible(true);
     }
 
+    // Mostra um texto no lugar do item null
+    private static DefaultListCellRenderer rendererOpcional(String textoNulo) {
+        return new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index,
+                                                          boolean selected, boolean focus) {
+                return super.getListCellRendererComponent(list, value == null ? textoNulo : value,
+                        index, selected, focus);
+            }
+        };
+    }
+
     // Seleciona no combo o plano atual do aluno (compara pelo id, pois os objetos vêm de consultas diferentes)
     private void selecionarPlano(Plano atual) {
         if (atual == null) return;
         for (int i = 0; i < cbPlano.getItemCount(); i++) {
-            if (cbPlano.getItemAt(i).getId() == atual.getId()) {
+            if (cbPlano.getItemAt(i) != null && cbPlano.getItemAt(i).getId() == atual.getId()) {
                 cbPlano.setSelectedIndex(i);
                 return;
             }
@@ -68,7 +99,7 @@ public class AlterarAluno extends JFrame {
     private void selecionarInstrutor(Instrutor atual) {
         if (atual == null) return;
         for (int i = 0; i < cbInstrutor.getItemCount(); i++) {
-            if (cbInstrutor.getItemAt(i).getId() == atual.getId()) {
+            if (cbInstrutor.getItemAt(i) != null && cbInstrutor.getItemAt(i).getId() == atual.getId()) {
                 cbInstrutor.setSelectedIndex(i);
                 return;
             }

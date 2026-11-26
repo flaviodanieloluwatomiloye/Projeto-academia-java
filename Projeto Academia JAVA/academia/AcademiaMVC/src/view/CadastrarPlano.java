@@ -16,7 +16,14 @@ public class CadastrarPlano extends JFrame {
     private JTextField txNome, txPreco, txDuracao;
     private JComboBox<String> cbTipo;
 
+    private final Runnable aoSalvar;
+
     public CadastrarPlano() {
+        this(() -> {});
+    }
+
+    public CadastrarPlano(Runnable aoSalvar) {
+        this.aoSalvar = aoSalvar;
         setTitle("Cadastrar Plano");
         setSize(400, 280);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
@@ -74,6 +81,7 @@ public class CadastrarPlano extends JFrame {
         }
 
         JOptionPane.showMessageDialog(this, "Plano cadastrado com sucesso!");
+        aoSalvar.run();
         dispose();
     }
 

@@ -1,6 +1,7 @@
 package view;
 
 import controller.InstrutorController;
+import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -14,7 +15,7 @@ import model.Instrutor;
 public class InstrutoresCadastrados extends JFrame {
 
     private final InstrutorController controller = new InstrutorController();
-    private List<Instrutor> instrutores;
+    private List<Instrutor> instrutores = new ArrayList<>();
     private DefaultTableModel modelo;
     private JTable tabela;
 
@@ -52,7 +53,12 @@ public class InstrutoresCadastrados extends JFrame {
 
     // Recarrega a tabela a partir do banco (chamado ao abrir e depois de cada alteração)
     private void carregar() {
-        instrutores = controller.listarInstrutores();
+        try {
+            instrutores = controller.listarInstrutores();
+        } catch (RuntimeException e) {
+            instrutores = new ArrayList<>();
+            Mensagens.erroBanco(this, e);
+        }
         modelo.setRowCount(0);
         for (Instrutor i : instrutores) {
             modelo.addRow(new Object[]{

@@ -1,54 +1,52 @@
 package view;
 
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
+import javax.swing.SwingConstants;
 
 public class Menu extends JFrame {
 
     public Menu() {
         setSize(800, 600);
-        setTitle("Menu");
+        setTitle("Menu - Academia");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setExtendedState(MAXIMIZED_BOTH);
 
-        JMenu alunos = new JMenu("Alunos");
-        JMenu prof = new JMenu("Professores");
-        JMenu outros = new JMenu("Outros");
-        JMenu sair = new JMenu("Sair");
-
-        JMenuItem aluCad = new JMenuItem("Alunos Cadastrados");
-        JMenuItem cadAluno = new JMenuItem("Cadastrar Aluno");
-        JMenuItem profCad = new JMenuItem("Professores Cadastrados");
-        JMenuItem cadProf = new JMenuItem("Cadastrar Professor");
-        JMenuItem planos = new JMenuItem("Planos");
-        JMenuItem aulas = new JMenuItem("Aulas");
-        JMenuItem confSair = new JMenuItem("Confirmar Saida");
-
-        alunos.add(aluCad);
-        alunos.add(cadAluno);
-        prof.add(profCad);
-        prof.add(cadProf);
-        outros.add(planos);
-        outros.add(aulas);
-        sair.add(confSair);
-
-        cadAluno.addActionListener(e -> new CadastrarAluno());
-        aluCad.addActionListener(e -> new AlunosMatriculados());
-        cadProf.addActionListener(e -> new CadastrarInstrutor());
-        profCad.addActionListener(e -> new InstrutoresCadastrados());
-        planos.addActionListener(e -> new CadastrarPlano());
-        confSair.addActionListener(e -> System.exit(0));
+        add(new JLabel("Bem-vindo à Academia", SwingConstants.CENTER));
 
         JMenuBar bar = new JMenuBar();
-        bar.add(alunos);
-        bar.add(prof);
-        bar.add(outros);
-        bar.add(sair);
+        bar.add(menu("Alunos",
+                item("Alunos Cadastrados", () -> new AlunosMatriculados()),
+                item("Cadastrar Aluno", () -> new CadastrarAluno())));
+        bar.add(menu("Professores",
+                item("Professores Cadastrados", () -> new InstrutoresCadastrados()),
+                item("Cadastrar Professor", () -> new CadastrarInstrutor())));
+        bar.add(menu("Planos",
+                item("Planos Cadastrados", () -> new PlanosCadastrados()),
+                item("Cadastrar Plano", () -> new CadastrarPlano())));
+        bar.add(menu("Aulas",
+                item("Aulas Cadastradas", () -> new AulasCadastradas()),
+                item("Cadastrar Aula", () -> new CadastrarAula(() -> {}))));
+        bar.add(menu("Sair",
+                item("Confirmar Saída", () -> System.exit(0))));
         setJMenuBar(bar);
 
         setVisible(true);
+    }
+
+    private static JMenu menu(String titulo, JMenuItem... itens) {
+        JMenu m = new JMenu(titulo);
+        for (JMenuItem i : itens) m.add(i);
+        return m;
+    }
+
+    private static JMenuItem item(String texto, Runnable acao) {
+        JMenuItem i = new JMenuItem(texto);
+        i.addActionListener(e -> acao.run());
+        return i;
     }
 }

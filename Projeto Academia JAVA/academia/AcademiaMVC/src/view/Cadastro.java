@@ -26,6 +26,14 @@ public class Cadastro extends JFrame {
         add(btSalvar);
         btSalvar.addActionListener(e -> salvar());
 
+        JButton btVoltar = new JButton("Voltar");
+        btVoltar.setBounds(270, 280, 100, 30);
+        add(btVoltar);
+        btVoltar.addActionListener(e -> {
+            dispose();
+            new Login1();
+        });
+
         setVisible(true);
     }
 
@@ -42,7 +50,8 @@ public class Cadastro extends JFrame {
             return;
         }
 
+        JOptionPane.showMessageDialog(this, "Cadastro realizado! Faça login com seu e-mail e senha.");
         dispose();
-        new Menu();
+        new Login1();
     }
 }

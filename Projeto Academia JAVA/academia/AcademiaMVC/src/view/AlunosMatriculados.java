@@ -1,6 +1,7 @@
 package view;
 
 import controller.AlunoController;
+import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -14,7 +15,7 @@ import model.AlunoCadastrado;
 public class AlunosMatriculados extends JFrame {
 
     private final AlunoController controller = new AlunoController();
-    private List<AlunoCadastrado> alunos;
+    private List<AlunoCadastrado> alunos = new ArrayList<>();
     private DefaultTableModel modelo;
     private JTable tabela;
 
@@ -52,7 +53,12 @@ public class AlunosMatriculados extends JFrame {
 
     // Recarrega a tabela a partir do banco (chamado ao abrir e depois de cada alteração)
     private void carregar() {
-        alunos = controller.listarAlunos();
+        try {
+            alunos = controller.listarAlunos();
+        } catch (RuntimeException e) {
+            alunos = new ArrayList<>();
+            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao acessar o banco de dados:\n" + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
         modelo.setRowCount(0);
         for (AlunoCadastrado aluno : alunos) {
             modelo.addRow(new Object[]{

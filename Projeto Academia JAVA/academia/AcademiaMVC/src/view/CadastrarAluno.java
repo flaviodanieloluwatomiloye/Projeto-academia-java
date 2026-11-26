@@ -1,6 +1,8 @@
 package view;
 
 import controller.AlunoController;
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -28,13 +30,22 @@ public class CadastrarAluno extends JFrame {
 
         add(painel);
 
+        List<Plano> planos = new ArrayList<>();
+        List<Instrutor> instrutores = new ArrayList<>();
+        try {
+            planos = controller.listarPlanos();
+            instrutores = controller.listarInstrutores();
+        } catch (RuntimeException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao acessar o banco de dados:\n" + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+
         addLabel("Plano: ", 280);
-        cbPlano = new JComboBox<>(controller.listarPlanos().toArray(new Plano[0]));
+        cbPlano = new JComboBox<>(planos.toArray(new Plano[0]));
         cbPlano.setBounds(150, 280, 250, 25);
         add(cbPlano);
 
         addLabel("Instrutor: ", 320);
-        cbInstrutor = new JComboBox<>(controller.listarInstrutores().toArray(new Instrutor[0]));
+        cbInstrutor = new JComboBox<>(instrutores.toArray(new Instrutor[0]));
         cbInstrutor.setBounds(150, 320, 250, 25);
         add(cbInstrutor);
 

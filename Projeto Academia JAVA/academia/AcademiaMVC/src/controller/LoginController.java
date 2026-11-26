@@ -24,11 +24,11 @@ public class LoginController {
         try {
             // Aluno ou instrutor cadastrado entra com e-mail + senha
             AlunoCadastrado a = alunoDAO.buscarPorEmail(usuario.trim());
-            if (a != null && a.getSenha().equals(senha)) {
+            if (a != null && senha.equals(a.getSenha())) {
                 return null;
             }
             Instrutor i = instrutorDAO.buscarPorEmail(usuario.trim());
-            if (i != null && i.getSenha().equals(senha)) {
+            if (i != null && senha.equals(i.getSenha())) {
                 return null;
             }
         } catch (RuntimeException e) {
