@@ -41,10 +41,14 @@ CREATE TABLE IF NOT EXISTS tbAluno (
 
 CREATE TABLE IF NOT EXISTS tbAula (
     idAula     INT AUTO_INCREMENT PRIMARY KEY,
-    nome       VARCHAR(100) NOT NULL,
-    diaSemana  VARCHAR(10)  NOT NULL,
+    nome       VARCHAR(100) NOT NULL,   -- nome do aluno
+    dataAula   DATE         NOT NULL,
     horario    VARCHAR(5)   NOT NULL,
-    vagas      INT NOT NULL,
+    modalidade VARCHAR(30)  NOT NULL,
     idInstrutor INT NULL,
     FOREIGN KEY (idInstrutor) REFERENCES tbInstrutor(idInstrutor)
 );
+
+-- Se a tabela tbAula ja existia com o formato antigo (diaSemana / vagas),
+-- execute uma vez (e remova o CREATE acima se der conflito):
+-- DROP TABLE tbAula;   -- apaga as aulas antigas; depois rode o CREATE TABLE acima

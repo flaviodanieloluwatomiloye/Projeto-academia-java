@@ -14,15 +14,15 @@ import model.Instrutor;
 public class AulaDAO {
 
     public void salvar(Aula aula) {
-        String sql = "INSERT INTO tbAula (nome, diaSemana, horario, vagas, idInstrutor) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO tbAula (nome, dataAula, horario, modalidade, idInstrutor) VALUES (?, ?, ?, ?, ?)";
 
         try (Connection conexao = new Conection().getConnection();
              PreparedStatement stmt = conexao.prepareStatement(sql)) {
 
             stmt.setString(1, aula.getNome());
-            stmt.setString(2, aula.getDiaSemana());
+            stmt.setDate(2, java.sql.Date.valueOf(aula.getData()));
             stmt.setString(3, aula.getHorario());
-            stmt.setInt(4, aula.getVagas());
+            stmt.setString(4, aula.getModalidade());
             if (aula.getInstrutor() != null) {
                 stmt.setInt(5, aula.getInstrutor().getId());
             } else {
@@ -37,7 +37,7 @@ public class AulaDAO {
 
     public List<Aula> listar() {
         List<Aula> aulas = new ArrayList<>();
-        String sql = "SELECT * FROM tbAula ORDER BY FIELD(diaSemana, 'Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'), horario";
+        String sql = "SELECT * FROM tbAula ORDER BY dataAula, horario";
 
         try (Connection conexao = new Conection().getConnection();
              PreparedStatement stmt = conexao.prepareStatement(sql);
@@ -50,9 +50,9 @@ public class AulaDAO {
 
                 Aula aula = new Aula(
                         rs.getString("nome"),
-                        rs.getString("diaSemana"),
+                        rs.getDate("dataAula").toLocalDate(),
                         rs.getString("horario"),
-                        rs.getInt("vagas"),
+                        rs.getString("modalidade"),
                         instrutor);
                 aula.setId(rs.getInt("idAula"));
                 aulas.add(aula);

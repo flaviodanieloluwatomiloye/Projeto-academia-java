@@ -1,18 +1,17 @@
 package view;
 
-import javax.swing.JButton;
-import javax.swing.JOptionPane;
-
 import controller.AlunoController;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import model.AlunoCadastrado;
 
-public class CadastroUsuario {
+public class CadastroUsuario extends JFrame {
 
-
-    private final CadastroController controller = new CadastroController();
+    private final AlunoController controller = new AlunoController();
     private final PainelPessoa painel = new PainelPessoa();
 
-    public Cadastro() {
+    public CadastroUsuario() {
         setTitle("Registro de novo aluno");
         setSize(800, 600);
         setDefaultCloseOperation(EXIT_ON_CLOSE);

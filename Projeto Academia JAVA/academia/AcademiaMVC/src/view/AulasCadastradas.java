@@ -28,7 +28,7 @@ public class AulasCadastradas extends JFrame {
         lbTitulo.setBounds(150, 15, 300, 25);
         add(lbTitulo);
 
-        String[] colunas = {"Aula", "Dia", "Horário", "Vagas", "Instrutor"};
+        String[] colunas = {"Data", "Hora", "Nome do aluno", "Modalidade", "Instructor"};
         modelo = new DefaultTableModel(colunas, 0) {
             @Override
             public boolean isCellEditable(int row, int column) { return false; }
@@ -57,7 +57,7 @@ public class AulasCadastradas extends JFrame {
         modelo.setRowCount(0);
         for (Aula a : aulas) {
             modelo.addRow(new Object[]{
-                    a.getNome(), a.getDiaSemana(), a.getHorario(), a.getVagas(),
+                    a.getDataFormatada(), a.getHorario(), a.getNome(), a.getModalidade(),
                     a.getInstrutor() != null ? a.getInstrutor() : "-"
             });
         }

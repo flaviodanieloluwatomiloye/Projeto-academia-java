@@ -98,6 +98,48 @@ public class AlunoDAO {
         return null;
     }
 
+    /** Nomes de alunos que contêm o texto digitado (para sugestões enquanto o usuário digita). */
+    public List<String> buscarNomes(String termo, int limite) {
+        List<String> nomes = new ArrayList<>();
+        String sql = "SELECT DISTINCT nome FROM tbAluno WHERE nome LIKE ? ORDER BY nome LIMIT ?";
+
+        try (Connection conexao = new Conection().getConnection();
+             PreparedStatement stmt = conexao.prepareStatement(sql)) {
+
+            // escapa os curingas do LIKE para que "%" e "_" digitados sejam tratados como texto
+            String seguro = termo.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
+            stmt.setString(1, "%" + seguro + "%");
+            stmt.setInt(2, limite);
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    nomes.add(rs.getString("nome"));
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return nomes;
+    }
+
+    /** Verifica se existe um aluno cadastrado com exatamente esse nome. */
+    public boolean existePorNome(String nome) {
+        String sql = "SELECT 1 FROM tbAluno WHERE nome = ? LIMIT 1";
+
+        try (Connection conexao = new Conection().getConnection();
+             PreparedStatement stmt = conexao.prepareStatement(sql)) {
+
+            stmt.setString(1, nome);
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next();
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     // ALTERAR: atualiza todos os dados do aluno que tem o id informado
     public void alterar(AlunoCadastrado aluno) {
         String sql = "UPDATE tbAluno SET nome = ?, email = ?, telefone = ?, cpf = ?, idade = ?, "
